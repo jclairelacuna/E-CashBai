@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="E-CashBai digital wallet">
+  <title>E-CashBai | Tap with Ease, Spend with Peace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="modal" class="modal hidden"><div id="modalCard" class="modal-card" role="dialog" aria-modal="true"></div></div>
+  <main id="app">
+    <section id="authView" class="auth-layout">
+      <div class="auth-brand">
+        <div class="brand-lockup">
+          <img class="brand-logo" src="logo.png" alt="E-CashBai logo">
+          <div class="brand-name">E-CashBai<span>!</span></div>
+        </div>
+        <p class="tagline">Tap with Ease, Spend with Peace.</p>
+        <p class="muted light">A simpler way to manage your wallet, track activity, and keep your money moving.</p>
+        <div class="feature-pills" aria-label="Wallet features">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Easy transfers</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 6-7"/></svg>Clear tracking</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>Simple payments</span>
+        </div>
+      </div>
+      <div class="auth-card-wrap">
+        <div class="auth-card">
+          <div class="mobile-brand"><img src="logo.png" alt="E-CashBai logo"><b>E-CashBai</b><small>Tap with Ease, Spend with Peace.</small></div>
+          <div class="auth-tabs"><button type="button" class="tab active" data-auth="login">Log in</button><button type="button" class="tab" data-auth="register">Create account</button></div>
+          <form id="loginForm" class="auth-form">
+            <p class="eyebrow">WELCOME BACK</p><h2>Log in to your wallet</h2><p class="muted">Enter your account details to continue.</p>
+            <label>Username or email<input name="identity" required autocomplete="username" placeholder="e.g. juan123"></label>
+            <label>Password<div class="password-wrap"><input name="password" type="password" required autocomplete="current-password" placeholder="Enter your password"><button type="button" class="show-pass">Show</button></div></label>
+            <button class="btn primary full" type="submit">Log in <span>→</span></button>
+            <p class="form-foot">New to E-CashBai!? <button type="button" class="text-button" data-switch="register">Create an account</button></p>
+          </form>
+          <form id="registerForm" class="auth-form hidden">
+            <p class="eyebrow">STEP 1 OF 3 · GET STARTED</p><h2>Create your account</h2><p class="muted">Enter your details. We will text a code to your mobile number to confirm it.</p>
+            <div class="form-grid">
+              <label>First name<input name="first" required autocomplete="given-name" placeholder="Juan"></label>
+              <label>Last name<input name="last" required autocomplete="family-name" placeholder="Dela Cruz"></label>
+              <label>Middle initial(s)<input name="middle" maxlength="3" autocomplete="off" placeholder="e.g. S"></label>
+              <label>Name extension<select name="ext"><option value="">None (Sr., Jr., etc.)</option><option value="Jr.">Jr.</option><option value="Sr.">Sr.</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option><option value="V">V</option></select></label>
+              <label>Birthdate<input name="birth" type="date" required min="1900-01-01" autocomplete="bday"><small class="form-error hidden" id="regBirthError"></small></label>
+              <label>Mobile number<input name="mobile" required inputmode="tel" autocomplete="tel" placeholder="09XXXXXXXXX"></label>
+              <label>Username<input name="username" required minlength="3" placeholder="juan123"></label>
+              <label>Email<input name="email" type="email" required placeholder="juan@email.com"></label>
+              <label class="wide">Complete address<input name="address" required autocomplete="street-address" placeholder="House no., street, barangay, city, province, ZIP code"></label>
+              <label>Password<input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label>
+              <label>Confirm password<input name="confirm" type="password" required minlength="8" autocomplete="new-password" placeholder="Re-enter password"></label>
+            </div>
+            <button class="btn primary full" type="submit">Create account <span>→</span></button>
+            <p class="form-foot">Already registered? <button type="button" class="text-button" data-switch="login">Log in</button></p>
+          </form>
+          <form id="otpForm" class="auth-form hidden">
+            <p class="eyebrow">STEP 2 OF 3 · SECURITY CHECK</p><h2>Verify your mobile number</h2><p class="muted" id="otpTarget"></p>
+            <div class="otp-boxes" id="otpBoxes" role="group" aria-label="6-digit code">
+              <input inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1"><input inputmode="numeric" maxlength="1" aria-label="Digit 2"><input inputmode="numeric" maxlength="1" aria-label="Digit 3"><input inputmode="numeric" maxlength="1" aria-label="Digit 4"><input inputmode="numeric" maxlength="1" aria-label="Digit 5"><input inputmode="numeric" maxlength="1" aria-label="Digit 6">
+            </div>
+            <p class="form-error hidden" id="otpError"></p>
+            <div id="otpDemo" class="callout warn hidden"></div>
+            <button class="btn primary full" type="submit">Verify code <span>→</span></button>
+            <p class="form-foot"><span id="otpTimer"></span> <button type="button" class="text-button" id="otpResend">Resend code</button><br><button type="button" class="text-button" id="otpBack">Change my details</button></p>
+          </form>
+          <form id="pinForm" class="auth-form hidden">
+            <p class="eyebrow">STEP 3 OF 3 · ALMOST DONE</p><h2>Create your transaction PIN</h2><p class="muted">You will use this 6-digit PIN to confirm sending money and cash outs.</p>
+            <label>Transaction PIN (6 digits)<input name="pin" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required autocomplete="off" placeholder="Enter exactly 6 digits"></label>
+            <label>Confirm transaction PIN<input name="pin2" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required autocomplete="off" placeholder="Re-enter your PIN"></label>
+            <button class="btn primary full" type="submit">Finish and open my wallet <span>→</span></button>
+            <p class="form-foot"><button type="button" class="text-button" id="pinCancel">Cancel sign-up</button></p>
+          </form>
+          <p class="security-note">Keep your password and transaction PIN private. Do not reuse sensitive credentials.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="walletView" class="wallet-layout hidden">
+      <aside class="sidebar">
+        <a class="brand-link" href="#" data-page="dashboard"><img class="sidebar-logo" src="logo.png" alt="E-CashBai wallet logo"><span class="sidebar-brand-name">E-CashBai<span class="brand-exclaim">!</span></span></a>
+        <div class="side-label">MENU</div>
+        <nav class="side-nav">
+          <button data-page="dashboard" class="nav-item active"><svg class="nav-icon" data-icon="grid" aria-hidden="true"></svg> <span>Overview</span></button>
+          <button data-page="send" class="nav-item"><svg class="nav-icon" data-icon="send" aria-hidden="true"></svg> <span>Send money</span></button>
+          <button data-page="receive" class="nav-item"><svg class="nav-icon" data-icon="receive" aria-hidden="true"></svg> <span>Receive money</span></button>
+          <button data-page="cashin" class="nav-item"><svg class="nav-icon" data-icon="plus-circle" aria-hidden="true"></svg> <span>Cash in</span></button>
+          <button data-page="cashout" class="nav-item"><svg class="nav-icon" data-icon="minus-circle" aria-hidden="true"></svg> <span>Cash out</span></button>
+          <button data-page="history" class="nav-item"><svg class="nav-icon" data-icon="history" aria-hidden="true"></svg> <span>Transactions</span></button>
+        </nav>
+        <div class="side-label other-label">PREFERENCES</div>
+        <nav class="side-nav">
+          <button data-page="verify" class="nav-item"><svg class="nav-icon" data-icon="shield" aria-hidden="true"></svg> <span>Verify account</span></button>
+          <button data-page="profile" class="nav-item"><svg class="nav-icon" data-icon="user" aria-hidden="true"></svg> <span>My profile</span></button>
+          <button data-page="notifications" class="nav-item"><svg class="nav-icon" data-icon="bell" aria-hidden="true"></svg> <span>Notifications</span><i id="navUnread" class="unread-dot"></i></button>
+          <button data-page="settings" class="nav-item"><svg class="nav-icon" data-icon="settings" aria-hidden="true"></svg> <span>Settings</span></button>
+        </nav>
+      </aside>
+      <div class="main-area">
+        <header class="topbar"><div><p class="eyebrow" id="dateLabel">YOUR WALLET</p><h2 id="pageTitle">Overview</h2></div><div class="top-actions"><div class="profile-menu-wrap"><button type="button" id="profileMenuBtn" class="profile-menu-btn" aria-expanded="false" aria-label="Open profile menu"><span class="avatar" id="topAvatar">JC</span><svg data-icon="chevron" class="chevron-icon" aria-hidden="true"></svg></button><div id="profileDropdown" class="profile-dropdown hidden"><button type="button" data-page="profile"><svg data-icon="user"></svg>Profile</button><button type="button" data-page="notifications"><svg data-icon="bell"></svg>Notifications<i id="dropdownUnread" class="unread-dot"></i></button><button type="button" data-page="settings"><svg data-icon="settings"></svg>Settings</button><button type="button" id="dropdownLogout"><svg data-icon="logout"></svg>Log out</button></div></div><button type="button" id="mobileMenu" class="mobile-menu" aria-label="Open navigation"><svg data-icon="menu"></svg></button></div></header>
+        <div id="pageContent" class="page-content"></div>
+        <footer class="app-footer">© 2026 E-CashBai · Tap with Ease, Spend with Peace.</footer>
+      </div>
+      <nav class="bottom-nav">
+        <button data-page="dashboard" class="active"><svg data-icon="grid"></svg><small>Home</small></button><button data-page="send"><svg data-icon="send"></svg><small>Send</small></button><button data-page="receive"><svg data-icon="receive"></svg><small>Receive</small></button><button data-page="history"><svg data-icon="history"></svg><small>History</small></button><button data-page="profile"><svg data-icon="user"></svg><small>Profile</small></button>
+      </nav>
+    </section>
+  </main>
+  <!-- QR libraries (need an internet connection): qrcode-generator draws QR codes, jsQR reads them from the camera -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="verification.js"></script>
+  <script src="qr.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
